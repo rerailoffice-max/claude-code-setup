@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code 導入支援 | Re-rail</title>
+  <meta name="description" content="AIエージェントがチームになって、あなたの業務を動かす。">
+  <!-- OGP -->
+  <meta property="og:title" content="Claude Code 導入支援 | Re-rail">
+  <meta property="og:description" content="AIエージェントがチームになって、あなたの業務を動かす。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Code 導入支援 | Re-rail">
+  <meta name="twitter:description" content="AIエージェントがチームになって、あなたの業務を動かす。">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            montserrat: ['Montserrat', 'sans-serif'],
+            noto: ['Noto Sans JP', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #FAFAFA;
+      color: #111111;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .cta-btn {
+      background: #DA7756;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn:hover {
+      background: #C4623F;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(218,119,86,0.35);
+    }
+    .card-hover {
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .card-hover:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="font-noto">
+
+  <!-- ===== 1. Hero ===== -->
+  <section class="fade-in min-h-[85vh] flex items-center justify-center text-center px-4 py-16" style="background: linear-gradient(180deg, rgba(218,119,86,0.06) 0%, transparent 60%);">
+    <div class="max-w-2xl mx-auto">
+      <!-- Claude Logo 28px -->
+      <div class="flex items-center justify-center gap-2 mb-6">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.604 2.291c-.254-.12-.554-.054-.736.148L9.56 9.576a.548.548 0 0 0 .08.808l3.207 2.386a.548.548 0 0 0 .78-.112l5.24-7.544a.548.548 0 0 0-.132-.756l-2.13-2.067zM7.89 10.621a.548.548 0 0 0-.756.08L2.291 16.604a.548.548 0 0 0 .148.736l2.067 2.13a.548.548 0 0 0 .756.132l7.544-5.24a.548.548 0 0 0 .112-.78L10.532 10.375a.548.548 0 0 0-.808-.08l-1.834 .326z" fill="#DA7756"/>
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z" fill="none" stroke="#DA7756" stroke-width="0"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M17.558 8.807L12.88 3.312a1.2 1.2 0 0 0-1.76 0L3.312 12.88a1.2 1.2 0 0 0 0 1.76l4.678 4.048a1.2 1.2 0 0 0 1.76 0l8.808-8.12a1.2 1.2 0 0 0 0-1.76z" fill="#DA7756"/>
+        </svg>
+        <span class="font-montserrat font-bold text-sm tracking-widest uppercase" style="color: #DA7756;">Claude Code 導入支援</span>
+      </div>
+
+      <h1 class="font-noto font-bold text-3xl sm:text-4xl md:text-5xl leading-tight mb-5" style="color: #111111;">
+        もう、一人で<br class="sm:hidden">全部やらなくていい。
+      </h1>
+
+      <p class="text-base sm:text-lg mb-8 max-w-xl mx-auto" style="color: #666666;">
+        AIエージェントがチームになって、あなたの業務を動かす。<br>
+        セットアップから活用まで、プロが伴走します。
+      </p>
+
+      <!-- 価格 -->
+      <div class="inline-flex flex-col items-center gap-2 mb-6">
+        <span class="text-sm line-through" style="color: #999999;">通常 ¥100,000 相当</span>
+        <div class="flex items-baseline gap-1">
+          <span class="font-montserrat font-extrabold text-5xl" style="color: #DA7756;">¥55,000</span>
+          <span class="text-sm" style="color: #666666;">（税込）</span>
+        </div>
+      </div>
+
+      <!-- バッジ -->
+      <div class="mb-8">
+        <span class="inline-block px-4 py-1.5 rounded-full text-sm font-semibold" style="background: rgba(45,122,58,0.08); color: #2D7A3A; border: 1px solid rgba(45,122,58,0.2);">
+          追加スキル2つ無料
+        </span>
+      </div>
+
+      <!-- CTA -->
+      <a href="#contact" class="cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl text-white font-bold text-lg shadow-lg">
+        まずは無料で相談する
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 2. Social Proof ===== -->
+  <div class="fade-in text-center py-4 px-4 border-y" style="background: rgba(218,119,86,0.04); border-color: #F0F0F0;">
+    <p class="flex items-center justify-center gap-2 text-sm" style="color: #666666;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M17.558 8.807L12.88 3.312a1.2 1.2 0 0 0-1.76 0L3.312 12.88a1.2 1.2 0 0 0 0 1.76l4.678 4.048a1.2 1.2 0 0 0 1.76 0l8.808-8.12a1.2 1.2 0 0 0 0-1.76z" fill="#DA7756"/>
+      </svg>
+      <span><strong style="color: #C4623F;">このページ自体が Claude Code の制作物です。</strong> デザインからコーディングまで、AIとの会話だけで完成しました。</span>
+    </p>
+  </div>
+
+  <!-- ===== 3. Bento Grid ===== -->
+  <section class="fade-in max-w-5xl mx-auto px-4 py-20">
+    <div class="text-center mb-12">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase mb-2" style="color: #DA7756;">What You Get</span>
+      <h2 class="font-bold text-2xl sm:text-3xl mb-3" style="color: #111111;">話しかけるだけで、ここまでできる。</h2>
+      <p class="text-base max-w-lg mx-auto" style="color: #666666;">AIに指示を出すだけ。複数のエージェントがチームで業務を実行します。</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- カード1: Monitor 大 (2col span) -->
+      <div class="card-hover md:col-span-2 rounded-2xl p-6 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(218,119,86,0.06);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-1" style="color: #111111;">LP・Webサイト制作</h3>
+            <p class="text-sm mb-2" style="color: #666666;">「このサービスのLPを作って」と伝えるだけ。競合調査 → 構成設計 → コピーライティング → デザイン・実装まで、AIエージェントチームが全自動で完成させます。</p>
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-md" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">実績: このページが制作例です</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- カード2: Calculator 中 -->
+      <div class="card-hover rounded-2xl p-6 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-3" style="background: rgba(218,119,86,0.06);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+        </div>
+        <h3 class="font-bold text-base mb-1" style="color: #111111;">会計・経理の自動化</h3>
+        <p class="text-sm" style="color: #666666;">freeeと連携し、経費登録・仕訳・請求書作成をAIが代行。</p>
+      </div>
+
+      <!-- カード3: Mail 中 -->
+      <div class="card-hover rounded-2xl p-6 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-3" style="background: rgba(218,119,86,0.06);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <h3 class="font-bold text-base mb-1" style="color: #111111;">メール自動処理</h3>
+        <p class="text-sm" style="color: #666666;">Gmail連携で仕分け・要約・返信下書きを自動化。</p>
+      </div>
+
+      <!-- カード4: Users 大 (2col span) - パイプライン図 -->
+      <div class="card-hover md:col-span-2 rounded-2xl p-6 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(218,119,86,0.06);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-1" style="color: #111111;">AIエージェントチームが並列で動く</h3>
+            <p class="text-sm" style="color: #666666;">複数のAIが役割分担し、リサーチから実装まで自動で進めます。</p>
+          </div>
+        </div>
+        <!-- パイプライン図 -->
+        <div class="rounded-xl p-4" style="background: #F5F5F5;">
+          <div class="text-center mb-3">
+            <span class="text-xs font-bold tracking-wide" style="color: #DA7756;">Phase 1 ― 並列リサーチ</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 justify-center mb-2">
+            <div class="flex-1 max-w-[220px] mx-auto sm:mx-0 rounded-lg border-2 p-3 text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+              <span class="text-[10px] font-bold tracking-wide uppercase" style="color: #DA7756;">Agent A</span>
+              <div class="font-bold text-sm mt-1">要件リサーチ</div>
+            </div>
+            <div class="flex-1 max-w-[220px] mx-auto sm:mx-0 rounded-lg border-2 p-3 text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+              <span class="text-[10px] font-bold tracking-wide uppercase" style="color: #DA7756;">Agent B</span>
+              <div class="font-bold text-sm mt-1">技術調査</div>
+            </div>
+          </div>
+          <div class="text-center text-lg" style="color: #999999;">↓</div>
+          <div class="text-center mb-2">
+            <span class="text-xs font-bold tracking-wide" style="color: #DA7756;">Phase 2 ― 並列実装</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 justify-center mb-2">
+            <div class="flex-1 max-w-[220px] mx-auto sm:mx-0 rounded-lg border-2 p-3 text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+              <span class="text-[10px] font-bold tracking-wide uppercase" style="color: #DA7756;">Agent C</span>
+              <div class="font-bold text-sm mt-1">フロントエンド</div>
+            </div>
+            <div class="flex-1 max-w-[220px] mx-auto sm:mx-0 rounded-lg border-2 p-3 text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+              <span class="text-[10px] font-bold tracking-wide uppercase" style="color: #DA7756;">Agent D</span>
+              <div class="font-bold text-sm mt-1">バックエンド</div>
+            </div>
+          </div>
+          <div class="text-center text-lg" style="color: #999999;">↓</div>
+          <div class="text-center mb-2">
+            <span class="text-xs font-bold tracking-wide" style="color: #DA7756;">Phase 3 ― 統合・公開</span>
+          </div>
+          <div class="max-w-[300px] mx-auto rounded-lg border-2 p-3 text-center mb-3" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="text-[10px] font-bold tracking-wide uppercase" style="color: #DA7756;">Agent E</span>
+            <div class="font-bold text-sm mt-1">テスト・デプロイ</div>
+          </div>
+          <div class="text-center rounded-lg p-3 text-sm font-semibold" style="background: rgba(45,122,58,0.08); color: #2D7A3A; border: 1px solid rgba(45,122,58,0.15);">
+            実績: このLP自体をAIエージェントチームで制作
+          </div>
+        </div>
+      </div>
+
+      <!-- カード5: FileText 中 -->
+      <div class="card-hover rounded-2xl p-6 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-3" style="background: rgba(218,119,86,0.06);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        </div>
+        <h3 class="font-bold text-base mb-1" style="color: #111111;">資料・ドキュメント制作</h3>
+        <p class="text-sm" style="color: #666666;">提案書・企画書・レポートをスライドやPDFで自動生成。</p>
+      </div>
+
+      <!-- カード6: Calendar 中 -->
+      <div class="card-hover rounded-2xl p-6 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-3" style="background: rgba(218,119,86,0.06);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+        </div>
+        <h3 class="font-bold text-base mb-1" style="color: #111111;">スケジュール管理</h3>
+        <p class="text-sm" style="color: #666666;">Googleカレンダー連携で空き確認・予定登録を自動化。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. ツール連携（10個グリッド） ===== -->
+  <section class="fade-in py-20 px-4" style="background: #F5F5F5;">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase mb-2" style="color: #DA7756;">Integrations</span>
+        <h2 class="font-bold text-2xl sm:text-3xl mb-3" style="color: #111111;">10以上の外部ツールと接続済み</h2>
+        <p class="text-base max-w-lg mx-auto" style="color: #666666;">お客様の環境に合わせて、以下のツールとAIを直接つなぎます。</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <!-- freee -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">freee</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Google Calendar -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Google Calendar</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Gmail -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Gmail</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Google Drive -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Google Drive</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Notion -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Notion</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Discord -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Discord</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Figma -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="#DA7756"/><circle cx="17.5" cy="10.5" r=".5" fill="#DA7756"/><circle cx="8.5" cy="7.5" r=".5" fill="#DA7756"/><circle cx="6.5" cy="12.5" r=".5" fill="#DA7756"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Figma</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Obsidian -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Obsidian</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Canva -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="#DA7756"/><circle cx="17.5" cy="10.5" r=".5" fill="#DA7756"/><circle cx="8.5" cy="7.5" r=".5" fill="#DA7756"/><circle cx="6.5" cy="12.5" r=".5" fill="#DA7756"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Canva</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+        <!-- Limitless -->
+        <div class="card-hover rounded-xl p-4 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2" style="background: rgba(218,119,86,0.06);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg>
+          </div>
+          <div class="font-bold text-sm" style="color: #111111;">Limitless</div>
+          <span class="inline-block text-[10px] font-bold mt-1 px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">接続済</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Statement ===== -->
+  <section class="fade-in py-24 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <!-- Claude Logo 48px -->
+      <div class="flex justify-center mb-6">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M17.558 8.807L12.88 3.312a1.2 1.2 0 0 0-1.76 0L3.312 12.88a1.2 1.2 0 0 0 0 1.76l4.678 4.048a1.2 1.2 0 0 0 1.76 0l8.808-8.12a1.2 1.2 0 0 0 0-1.76z" fill="#DA7756"/>
+        </svg>
+      </div>
+      <h2 class="font-bold text-2xl sm:text-3xl md:text-4xl leading-tight" style="color: #111111;">
+        使うほど賢くなる。<br>あなた専用のAIチーム。
+      </h2>
+      <p class="mt-4 text-base" style="color: #666666;">文脈を記憶し、あなたの業務スタイルに最適化されていきます。</p>
+    </div>
+  </section>
+
+  <!-- ===== 6. 価格比較バナー ===== -->
+  <section class="fade-in px-4 py-16" style="background: linear-gradient(135deg, rgba(218,119,86,0.06) 0%, rgba(218,119,86,0.02) 100%);">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="rounded-2xl p-8 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="mb-6">
+          <span class="inline-block text-xs font-bold tracking-widest uppercase mb-4" style="color: #DA7756;">Pricing</span>
+          <h3 class="font-bold text-xl mb-4" style="color: #111111;">内訳</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto mb-6">
+            <div class="rounded-lg p-3 text-left" style="background: #F5F5F5;">
+              <div class="text-xs" style="color: #999999;">環境構築・セットアップ</div>
+              <div class="font-bold" style="color: #111111;">¥55,000</div>
+            </div>
+            <div class="rounded-lg p-3 text-left" style="background: #F5F5F5;">
+              <div class="text-xs" style="color: #999999;">追加スキル2つ（通常¥44,000〜）</div>
+              <div class="font-bold" style="color: #2D7A3A;">¥0 <span class="text-xs font-normal" style="color: #999999;">無料</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 mb-4">
+          <span class="text-xl line-through" style="color: #999999;">¥100,000</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span class="font-montserrat font-extrabold text-4xl sm:text-5xl" style="color: #DA7756;">¥55,000</span>
+        </div>
+
+        <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold" style="background: rgba(218,119,86,0.08); color: #DA7756; border: 1px solid rgba(218,119,86,0.15);">
+          45% OFF
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. プラン内容（2列） ===== -->
+  <section class="fade-in max-w-5xl mx-auto px-4 py-20">
+    <div class="text-center mb-12">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase mb-2" style="color: #DA7756;">Plan Details</span>
+      <h2 class="font-bold text-2xl sm:text-3xl mb-3" style="color: #111111;">¥55,000 に含まれるもの</h2>
+      <p class="text-base max-w-lg mx-auto" style="color: #666666;">約2〜3時間で環境構築からハンズオンまで完了。当日から業務で使えます。</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- 左: セットアップの流れ -->
+      <div>
+        <h3 class="font-bold text-lg mb-5 flex items-center gap-2" style="color: #111111;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          セットアップの流れ
+        </h3>
+        <div class="space-y-4">
+          <!-- Step 01 -->
+          <div class="flex gap-4 p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center font-montserrat font-bold text-white" style="background: #DA7756;">01</div>
+            <div>
+              <h4 class="font-bold text-base mb-1" style="color: #111111;">事前ヒアリング</h4>
+              <p class="text-sm" style="color: #666666;">現在の業務フロー・課題を把握し、導入目的を明確化。必要なツール連携を洗い出します。</p>
+            </div>
+          </div>
+          <!-- Step 02 -->
+          <div class="flex gap-4 p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center font-montserrat font-bold text-white" style="background: #DA7756;">02</div>
+            <div>
+              <h4 class="font-bold text-base mb-1" style="color: #111111;">環境構築</h4>
+              <p class="text-sm" style="color: #666666;">Claude Codeのインストール・初期設定、専用指示書（CLAUDE.md）の設計、メモリ構築、外部ツール連携の設定。</p>
+            </div>
+          </div>
+          <!-- Step 03 -->
+          <div class="flex gap-4 p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center font-montserrat font-bold text-white" style="background: #DA7756;">03</div>
+            <div>
+              <h4 class="font-bold text-base mb-1" style="color: #111111;">実務デモ & ハンズオン</h4>
+              <p class="text-sm" style="color: #666666;">お客様の実際の業務を使ったライブデモ。一緒に操作しながら使い方を習得します。</p>
+            </div>
+          </div>
+          <!-- Step 04 -->
+          <div class="flex gap-4 p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center font-montserrat font-bold text-white" style="background: #DA7756;">04</div>
+            <div>
+              <h4 class="font-bold text-base mb-1" style="color: #111111;">納品</h4>
+              <p class="text-sm" style="color: #666666;">セットアップ済み環境一式、操作ガイド（チートシート）、専用指示書テンプレートをお渡し。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右: スキル -->
+      <div>
+        <!-- 基本スキル5つ（込み） -->
+        <h3 class="font-bold text-lg mb-5 flex items-center gap-2" style="color: #111111;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          基本スキル（プラン料金に込み）
+        </h3>
+        <div class="space-y-2 mb-8">
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">PDF操作</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">込み</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">スプレッドシート操作</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">込み</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">スライド操作</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">込み</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">Word文書操作</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">込み</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">スケジュール管理</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">込み</span>
+          </div>
+        </div>
+
+        <!-- 選べる追加スキル7つ（無料枠） -->
+        <h3 class="font-bold text-lg mb-3 flex items-center gap-2" style="color: #111111;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+          選べる追加スキル <span class="text-sm font-normal" style="color: #2D7A3A;">（2つまで無料）</span>
+        </h3>
+        <p class="text-sm mb-4" style="color: #666666;">以下から2つまで無料でお選びいただけます。</p>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">LP自動制作</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">無料枠</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">動画制作</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">無料枠</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">freee会計連携</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">無料枠</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">メール自動処理</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">無料枠</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">SNS投稿</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">無料枠</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">議事録→タスク化</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">無料枠</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg border" style="background: #FFFFFF; border-color: #E5E5E5;">
+            <span class="font-semibold text-sm" style="color: #111111;">業務特化カスタム</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded" style="background: rgba(45,122,58,0.08); color: #2D7A3A;">無料枠</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. 追加スキル（3つ目以降） ===== -->
+  <section class="fade-in py-16 px-4" style="background: #F5F5F5;">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase mb-2" style="color: #DA7756;">Additional Skills</span>
+        <h2 class="font-bold text-2xl sm:text-3xl mb-3" style="color: #111111;">追加スキル（3つ目以降）</h2>
+        <p class="text-base max-w-lg mx-auto" style="color: #666666;">2つまでは無料。3つ目以降は以下の料金で追加できます。</p>
+      </div>
+
+      <div class="rounded-2xl border overflow-hidden" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <table class="w-full">
+          <thead>
+            <tr style="background: rgba(218,119,86,0.06);">
+              <th class="text-left px-5 py-3 text-sm font-bold" style="color: #C4623F;">スキル</th>
+              <th class="text-left px-5 py-3 text-sm font-bold" style="color: #C4623F;">内容</th>
+              <th class="text-right px-5 py-3 text-sm font-bold" style="color: #C4623F;">料金</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t" style="border-color: #F0F0F0;">
+              <td class="px-5 py-3 text-sm font-semibold" style="color: #111111;">LP自動制作</td>
+              <td class="px-5 py-3 text-sm" style="color: #666666;">商品情報を入力するだけでLP一式を生成 & 公開</td>
+              <td class="px-5 py-3 text-right"><span class="text-sm font-bold px-3 py-1 rounded" style="background: rgba(218,119,86,0.08); color: #DA7756;">¥33,000</span></td>
+            </tr>
+            <tr class="border-t" style="border-color: #F0F0F0;">
+              <td class="px-5 py-3 text-sm font-semibold" style="color: #111111;">動画制作</td>
+              <td class="px-5 py-3 text-sm" style="color: #666666;">スライド→ナレーション付き動画を全自動生成</td>
+              <td class="px-5 py-3 text-right"><span class="text-sm font-bold px-3 py-1 rounded" style="background: rgba(218,119,86,0.08); color: #DA7756;">¥33,000</span></td>
+            </tr>
+            <tr class="border-t" style="border-color: #F0F0F0;">
+              <td class="px-5 py-3 text-sm font-semibold" style="color: #111111;">freee会計連携</td>
+              <td class="px-5 py-3 text-sm" style="color: #666666;">経費登録・請求書作成・仕訳処理の自動化</td>
+              <td class="px-5 py-3 text-right"><span class="text-sm font-bold px-3 py-1 rounded" style="background: rgba(218,119,86,0.08); color: #DA7756;">¥33,000</span></td>
+            </tr>
+            <tr class="border-t" style="border-color: #F0F0F0;">
+              <td class="px-5 py-3 text-sm font-semibold" style="color: #111111;">メール自動処理</td>
+              <td class="px-5 py-3 text-sm" style="color: #666666;">Gmail連携で仕分け・要約・返信下書き自動化</td>
+              <td class="px-5 py-3 text-right"><span class="text-sm font-bold px-3 py-1 rounded" style="background: rgba(218,119,86,0.08); color: #DA7756;">¥22,000</span></td>
+            </tr>
+            <tr class="border-t" style="border-color: #F0F0F0;">
+              <td class="px-5 py-3 text-sm font-semibold" style="color: #111111;">SNS投稿</td>
+              <td class="px-5 py-3 text-sm" style="color: #666666;">ブログ/SNS用テキスト+画像を一括生成</td>
+              <td class="px-5 py-3 text-right"><span class="text-sm font-bold px-3 py-1 rounded" style="background: rgba(218,119,86,0.08); color: #DA7756;">¥22,000</span></td>
+            </tr>
+            <tr class="border-t" style="border-color: #F0F0F0;">
+              <td class="px-5 py-3 text-sm font-semibold" style="color: #111111;">議事録→タスク化</td>
+              <td class="px-5 py-3 text-sm" style="color: #666666;">音声/テキストからタスク抽出→Notion自動登録</td>
+              <td class="px-5 py-3 text-right"><span class="text-sm font-bold px-3 py-1 rounded" style="background: rgba(218,119,86,0.08); color: #DA7756;">¥22,000</span></td>
+            </tr>
+            <tr class="border-t" style="border-color: #F0F0F0;">
+              <td class="px-5 py-3 text-sm font-semibold" style="color: #111111;">業務特化カスタム</td>
+              <td class="px-5 py-3 text-sm" style="color: #666666;">お客様固有の業務フローを完全自動化</td>
+              <td class="px-5 py-3 text-right"><span class="text-sm font-bold px-3 py-1 rounded" style="background: rgba(218,119,86,0.08); color: #DA7756;">¥33,000〜</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-4 p-4 rounded-xl text-sm" style="background: rgba(218,119,86,0.04); border: 1px solid rgba(218,119,86,0.12); color: #C4623F;">
+        ※ 追加スキルを初回導入時に <strong>3つ以上</strong> まとめてご依頼いただくと <strong>10%OFF</strong> でご提供します。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. Before → After ===== -->
+  <section class="fade-in max-w-4xl mx-auto px-4 py-20">
+    <div class="text-center mb-12">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase mb-2" style="color: #DA7756;">Before → After</span>
+      <h2 class="font-bold text-2xl sm:text-3xl mb-3" style="color: #111111;">こんなに変わります</h2>
+      <p class="text-base max-w-lg mx-auto" style="color: #666666;">導入前後の業務変化を具体的にお伝えします。</p>
+    </div>
+
+    <div class="space-y-3">
+      <!-- Row 1 -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4 items-center p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="text-sm line-through text-center md:text-left" style="color: #999999;">動画制作を外注 → 10万円＋2週間</div>
+        <div class="text-center">
+          <svg class="inline-block md:rotate-0 rotate-90" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div class="text-sm font-semibold text-center md:text-right" style="color: #2D7A3A;">「動画作って」→ スライド渡すだけで約15分で完成</div>
+      </div>
+      <!-- Row 2 -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4 items-center p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="text-sm line-through text-center md:text-left" style="color: #999999;">LP制作を外注 → 数万円＋数週間</div>
+        <div class="text-center">
+          <svg class="inline-block md:rotate-0 rotate-90" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div class="text-sm font-semibold text-center md:text-right" style="color: #2D7A3A;">「LP作って」→ 数分で完成、自分で即修正可</div>
+      </div>
+      <!-- Row 3 -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4 items-center p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="text-sm line-through text-center md:text-left" style="color: #999999;">会計ソフトに手入力で1時間</div>
+        <div class="text-center">
+          <svg class="inline-block md:rotate-0 rotate-90" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div class="text-sm font-semibold text-center md:text-right" style="color: #2D7A3A;">「経費登録して」→ freeeに自動仕訳</div>
+      </div>
+      <!-- Row 4 -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4 items-center p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="text-sm line-through text-center md:text-left" style="color: #999999;">提案書作成に半日</div>
+        <div class="text-center">
+          <svg class="inline-block md:rotate-0 rotate-90" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div class="text-sm font-semibold text-center md:text-right" style="color: #2D7A3A;">「提案書作って」→ スライドが数分で完成</div>
+      </div>
+      <!-- Row 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4 items-center p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="text-sm line-through text-center md:text-left" style="color: #999999;">Figmaデザインを手動でコーディング</div>
+        <div class="text-center">
+          <svg class="inline-block md:rotate-0 rotate-90" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div class="text-sm font-semibold text-center md:text-right" style="color: #2D7A3A;">「Figmaから実装して」→ デザインデータから直接コード化</div>
+      </div>
+      <!-- Row 6 -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4 items-center p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="text-sm line-through text-center md:text-left" style="color: #999999;">ツールごとに画面を切り替え</div>
+        <div class="text-center">
+          <svg class="inline-block md:rotate-0 rotate-90" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div class="text-sm font-semibold text-center md:text-right" style="color: #2D7A3A;">10以上のツールをAIひとつで操作</div>
+      </div>
+      <!-- Row 7 -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4 items-center p-4 rounded-xl border" style="background: #FFFFFF; border-color: #E5E5E5;">
+        <div class="text-sm line-through text-center md:text-left" style="color: #999999;">単発のAI回答で終わり</div>
+        <div class="text-center">
+          <svg class="inline-block md:rotate-0 rotate-90" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div class="text-sm font-semibold text-center md:text-right" style="color: #2D7A3A;">文脈を記憶し、使うほど賢くなるAI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 10. ターゲット ===== -->
+  <section class="fade-in py-20 px-4" style="background: #F5F5F5;">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase mb-2" style="color: #DA7756;">Who It's For</span>
+        <h2 class="font-bold text-2xl sm:text-3xl mb-3" style="color: #111111;">こんな方におすすめ</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1 -->
+        <div class="card-hover rounded-2xl p-6 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: rgba(218,119,86,0.06);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+          </div>
+          <h4 class="font-bold text-base mb-2" style="color: #111111;">個人事業主・フリーランス</h4>
+          <p class="text-sm" style="color: #666666;">一人でもLP制作・会計・資料作成をこなしたい方</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="card-hover rounded-2xl p-6 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: rgba(218,119,86,0.06);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+          </div>
+          <h4 class="font-bold text-base mb-2" style="color: #111111;">経営者・マネージャー</h4>
+          <p class="text-sm" style="color: #666666;">チームの生産性を上げたい方</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="card-hover rounded-2xl p-6 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: rgba(218,119,86,0.06);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.7 2.7 6.735 6.735"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h4 class="font-bold text-base mb-2" style="color: #111111;">クリエイター・コンサル</h4>
+          <p class="text-sm" style="color: #666666;">提案書・動画・Webサイトの制作スピードを上げたい方</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="card-hover rounded-2xl p-6 border text-center" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: rgba(218,119,86,0.06);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </div>
+          <h4 class="font-bold text-base mb-2" style="color: #111111;">AI初心者の方</h4>
+          <p class="text-sm" style="color: #666666;">興味はあるが、セットアップで止まっている方</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11. 導入フロー ===== -->
+  <section class="fade-in max-w-4xl mx-auto px-4 py-20" id="flow">
+    <div class="text-center mb-12">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase mb-2" style="color: #DA7756;">How It Works</span>
+      <h2 class="font-bold text-2xl sm:text-3xl mb-3" style="color: #111111;">かんたん4ステップ</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Step 1 -->
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 font-montserrat font-bold text-lg text-white" style="background: #DA7756;">1</div>
+        <h4 class="font-bold text-base mb-2" style="color: #111111;">お問い合わせ</h4>
+        <p class="text-sm" style="color: #666666;">簡単なヒアリングフォームにご記入</p>
+      </div>
+      <!-- Step 2 -->
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 font-montserrat font-bold text-lg text-white" style="background: #DA7756;">2</div>
+        <h4 class="font-bold text-base mb-2" style="color: #111111;">日程調整</h4>
+        <p class="text-sm" style="color: #666666;">オンラインまたは対面で実施日を決定</p>
+      </div>
+      <!-- Step 3 -->
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 font-montserrat font-bold text-lg text-white" style="background: #DA7756;">3</div>
+        <h4 class="font-bold text-base mb-2" style="color: #111111;">当日セットアップ</h4>
+        <p class="text-sm" style="color: #666666;">2〜3時間で完了、基本スキル導入済み</p>
+      </div>
+      <!-- Step 4 -->
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 font-montserrat font-bold text-lg text-white" style="background: #DA7756;">4</div>
+        <h4 class="font-bold text-base mb-2" style="color: #111111;">即日活用開始</h4>
+        <p class="text-sm" style="color: #666666;">その日から業務でAIエージェントを活用</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 12. オプション ===== -->
+  <section class="fade-in py-20 px-4" style="background: #F5F5F5;">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase mb-2" style="color: #DA7756;">Options</span>
+        <h2 class="font-bold text-2xl sm:text-3xl mb-3" style="color: #111111;">オプションサポート</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- フォローアップ -->
+        <div class="card-hover rounded-2xl p-6 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background: rgba(218,119,86,0.06);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h4 class="font-bold text-lg mb-2" style="color: #111111;">フォローアップサポート</h4>
+          <p class="text-sm mb-4" style="color: #666666;">導入後1ヶ月間のチャットサポート。使い方の質問や設定調整に対応します。</p>
+          <span class="inline-block text-sm font-bold px-4 py-1.5 rounded-lg" style="background: rgba(218,119,86,0.08); color: #DA7756;">¥22,000</span>
+        </div>
+        <!-- チーム導入 -->
+        <div class="card-hover rounded-2xl p-6 border" style="background: #FFFFFF; border-color: #E5E5E5;">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background: rgba(218,119,86,0.06);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DA7756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4 class="font-bold text-lg mb-2" style="color: #111111;">チーム導入支援</h4>
+          <p class="text-sm mb-4" style="color: #666666;">複数名への展開・研修。チーム全体の生産性を底上げします。</p>
+          <span class="inline-block text-sm font-bold px-4 py-1.5 rounded-lg" style="background: rgba(218,119,86,0.08); color: #DA7756;">別途お見積り</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 13. Footer CTA ===== -->
+  <section class="fade-in py-24 px-4 text-center border-t" style="border-color: #E5E5E5;" id="contact">
+    <div class="max-w-2xl mx-auto">
+      <!-- Claude Logo 40px -->
+      <div class="flex justify-center mb-6">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M17.558 8.807L12.88 3.312a1.2 1.2 0 0 0-1.76 0L3.312 12.88a1.2 1.2 0 0 0 0 1.76l4.678 4.048a1.2 1.2 0 0 0 1.76 0l8.808-8.12a1.2 1.2 0 0 0 0-1.76z" fill="#DA7756"/>
+        </svg>
+      </div>
+
+      <h2 class="font-bold text-2xl sm:text-3xl mb-4 leading-tight" style="color: #111111;">
+        AIエージェントで、<br>業務を次のステージへ。
+      </h2>
+      <p class="text-base mb-8" style="color: #666666;">まずはお気軽にお問い合わせください。</p>
+
+      <a href="#" class="cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl text-white font-bold text-lg shadow-lg">
+        お問い合わせはこちら
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+
+      <!-- Copyright with logo 14px -->
+      <div class="mt-12 flex items-center justify-center gap-2 text-xs" style="color: #999999;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M17.558 8.807L12.88 3.312a1.2 1.2 0 0 0-1.76 0L3.312 12.88a1.2 1.2 0 0 0 0 1.76l4.678 4.048a1.2 1.2 0 0 0 1.76 0l8.808-8.12a1.2 1.2 0 0 0 0-1.76z" fill="#999999"/>
+        </svg>
+        <span>&copy; 2026 Re-rail ― Claude Code 導入支援</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IntersectionObserver -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    });
+  </script>
+
+</body>
+</html>
